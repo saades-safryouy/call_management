@@ -2,7 +2,7 @@ import axios from 'axios';
 import { STORAGE_KEYS } from '../utils/constants';
 
 // API Base URL
-export const API_BASE_URL = 'http://localhost:8080/api';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
 
 // Create axios instance
 const axiosClient = axios.create({
