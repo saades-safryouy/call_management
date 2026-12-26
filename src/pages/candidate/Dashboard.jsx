@@ -81,7 +81,9 @@ const CandidateHome = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-700 via-primary to-primary-800 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 text-white">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/25 blur-3xl" />
+        <img src="/attijariwafa-emblem.svg" alt="" aria-hidden className="pointer-events-none absolute -bottom-10 right-8 hidden w-56 opacity-[0.14] lg:block" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
@@ -91,8 +93,8 @@ const CandidateHome = () => {
           }}
         />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
-          <p className="text-sm font-semibold uppercase tracking-widest text-white/80">
+        <div className="relative mx-auto max-w-7xl px-6 pb-28 pt-16">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-orange-400">
             Attijariwafa Bank Careers
           </p>
 
@@ -107,7 +109,7 @@ const CandidateHome = () => {
 
           <Link
             to="/candidate/calls"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5 hover:bg-gray-50"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 hover:bg-orange-600"
           >
             <Search size={18} />
             Browse Calls
@@ -115,13 +117,13 @@ const CandidateHome = () => {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-10 px-6 py-10">
+      <div className="relative z-10 mx-auto -mt-16 max-w-7xl space-y-10 px-6 pb-12">
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-5">
           {stats.map((stat) => (
             <div
               key={stat.title}
-              className="rounded-2xl border border-gray-200 bg-white p-6 transition-shadow hover:shadow-md"
+              className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -154,9 +156,13 @@ const CandidateHome = () => {
 
           <div className="divide-y divide-gray-100">
             {loading ? (
-              <p className="p-6 text-gray-400">Loading...</p>
+              <div className="space-y-3 p-6">{[0,1,2].map(i=>(<div key={i} className="skeleton h-14 rounded-xl" />))}</div>
             ) : dashboard.activeCalls.length === 0 ? (
-              <p className="p-6 text-gray-500">No open calls available.</p>
+              <div className="px-6 py-12 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"><Briefcase size={24} /></div>
+                <p className="mt-4 font-semibold text-zinc-800">No open calls right now</p>
+                <p className="mx-auto mt-1 max-w-sm text-sm text-zinc-500">New Attijariwafa Bank opportunities will appear here as soon as they are published.</p>
+              </div>
             ) : (
               dashboard.activeCalls.map((call) => (
                 <div
@@ -205,9 +211,14 @@ const CandidateHome = () => {
 
           <div className="divide-y divide-gray-100">
             {loading ? (
-              <p className="p-6 text-gray-400">Loading...</p>
+              <div className="space-y-3 p-6">{[0,1,2].map(i=>(<div key={i} className="skeleton h-14 rounded-xl" />))}</div>
             ) : dashboard.recentApplications.length === 0 ? (
-              <p className="p-6 text-gray-500">You haven't submitted any applications yet.</p>
+              <div className="px-6 py-12 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"><Send size={24} /></div>
+                <p className="mt-4 font-semibold text-zinc-800">No applications yet</p>
+                <p className="mx-auto mt-1 max-w-sm text-sm text-zinc-500">Browse open calls and submit your first application in a few clicks.</p>
+                <Link to="/candidate/calls" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"><Search size={16} /> Browse Calls</Link>
+              </div>
             ) : (
               dashboard.recentApplications.map((application) => (
                 <div

@@ -69,3 +69,12 @@
 main, .page-enter { animation: fadeUp .35s ease both; }
 ::selection { background: #ffe6d5; }
 input:focus, select:focus, textarea:focus { outline: none; }
+
+/* Skeleton loading */
+.skeleton{position:relative;overflow:hidden;background:#f4f4f5}
+.skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shimmer 1.4s infinite}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:8px;border:2px solid #fafafa}
+::-webkit-scrollbar-thumb:hover{background:#f97316}

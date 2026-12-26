@@ -3,7 +3,8 @@ import { Calendar, MapPin, Briefcase } from 'lucide-react';
 
 const CallCard = ({ call }) => {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
+    <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl">
+      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-orange-500 to-amber-400" />
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="text-xl font-bold text-gray-900">{call.title}</h3>
