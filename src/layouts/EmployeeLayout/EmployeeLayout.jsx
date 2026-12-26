@@ -17,7 +17,7 @@ const EmployeeLayout = () => {
   const nav = getEmployeeNav(user?.role);
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-zinc-100">
       <Sidebar
         nav={nav}
         collapsed={collapsed}

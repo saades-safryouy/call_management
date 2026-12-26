@@ -18,7 +18,7 @@ export default function ProfileCard({ user }) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-6">
       <div className="mb-6 flex items-center gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-lg font-bold text-red-600">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-lg font-bold text-orange-600">
           {getInitials(user)}
         </div>
         <div>

@@ -3,11 +3,11 @@ import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 const ACCENTS = {
   primary: 'bg-primary-50 text-primary',
-  blue: 'bg-blue-50 text-blue-600',
+  blue: 'bg-zinc-100 text-zinc-700',
   green: 'bg-green-50 text-green-600',
   amber: 'bg-amber-50 text-amber-600',
-  purple: 'bg-purple-50 text-purple-600',
-  teal: 'bg-teal-50 text-teal-600',
+  purple: 'bg-orange-50 text-orange-600',
+  teal: 'bg-zinc-800 text-white',
 };
 
 /**
@@ -15,7 +15,7 @@ const ACCENTS = {
  * Props: icon (lucide), label, value, accent, trend, trendType('increase'|'decrease').
  */
 const StatCard = ({ icon: Icon, label, value, accent = 'primary', trend, trendType }) => (
-  <div className="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+  <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-500/10">
     <div className="flex items-center justify-between">
       <div className={`rounded-lg p-3 ${ACCENTS[accent] || ACCENTS.primary}`}>
         {Icon && <Icon className="h-6 w-6" />}
@@ -23,7 +23,7 @@ const StatCard = ({ icon: Icon, label, value, accent = 'primary', trend, trendTy
       {trend && (
         <div
           className={`flex items-center rounded-full px-2 py-1 text-xs font-bold ${
-            trendType === 'decrease' ? 'bg-red-50 text-primary' : 'bg-green-50 text-green-600'
+            trendType === 'decrease' ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'
           }`}
         >
           {trend}

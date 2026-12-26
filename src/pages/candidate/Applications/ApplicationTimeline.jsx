@@ -62,7 +62,7 @@ const ApplicationTimeline = ({ status }) => {
                 <p
                   className={`font-medium ${
                     rejectedHere
-                      ? 'text-red-600'
+                      ? 'text-orange-600'
                       : completed
                       ? 'text-gray-900'
                       : 'text-gray-400'

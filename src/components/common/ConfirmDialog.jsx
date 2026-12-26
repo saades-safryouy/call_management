@@ -10,9 +10,9 @@ import {
 import { AlertTriangle } from 'lucide-react';
 
 const ICON_STYLES = {
-  error: { bg: 'bg-red-100', text: 'text-red-600' },
+  error: { bg: 'bg-orange-100', text: 'text-orange-600' },
   warning: { bg: 'bg-amber-100', text: 'text-amber-600' },
-  primary: { bg: 'bg-red-100', text: 'text-red-600' },
+  primary: { bg: 'bg-orange-100', text: 'text-orange-600' },
 };
 
 const ConfirmDialog = ({

@@ -40,7 +40,7 @@ export default function ProfilePage() {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-red-100 bg-red-50 p-6 text-center">
-        <p className="text-sm text-red-600">{error}</p>
+        <p className="text-sm text-orange-600">{error}</p>
         <button
           type="button"
           onClick={loadProfile}

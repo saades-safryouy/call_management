@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { PhoneCall, Menu, X, LogOut, ChevronDown } from 'lucide-react';
+import { Menu, X, LogOut, ChevronDown } from 'lucide-react';
+import BrandLogo from '../../components/brand/BrandLogo';
 import useAuth from '../../hooks/useAuth';
 import { CANDIDATE_NAV } from '../../config/navigation';
 
@@ -15,22 +16,14 @@ const TopNav = () => {
 
   const linkClass = ({ isActive }) =>
     `text-sm font-semibold transition-colors ${
-      isActive ? 'text-primary' : 'text-gray-600 hover:text-primary'
+      isActive ? 'text-orange-600' : 'text-zinc-600 hover:text-orange-600'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <PhoneCall className="h-5 w-5 text-white" />
-          </div>
-          <div className="leading-tight">
-            <p className="text-sm font-extrabold text-gray-900">Attijariwafa Bank</p>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">Careers</p>
-          </div>
-        </div>
+        <BrandLogo subtitle="Careers" />
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
@@ -48,7 +41,7 @@ const TopNav = () => {
               onClick={() => setProfileOpen((o) => !o)}
               className="flex items-center gap-2 rounded-full border border-gray-200 py-1 pl-1 pr-3 transition-all hover:bg-gray-50"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-sm font-bold text-white">
                 {initials}
               </div>
               <span className="max-w-[140px] truncate text-sm font-semibold text-gray-700">

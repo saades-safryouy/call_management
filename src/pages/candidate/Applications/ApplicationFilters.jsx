@@ -14,14 +14,14 @@ const ApplicationFilters = ({ search, status, onSearch, onStatusChange }) => {
             placeholder="Search by job title..."
             value={search}
             onChange={(e) => onSearch(e.target.value)}
-            className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-red-100"
+            className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-orange-100"
           />
         </div>
 
         <select
           value={status}
           onChange={(e) => onStatusChange(e.target.value)}
-          className="rounded-xl border border-gray-200 px-4 py-3 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-red-100"
+          className="rounded-xl border border-gray-200 px-4 py-3 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-orange-100"
         >
           <option value="">All Status</option>
           <option value="SUBMITTED">Submitted</option>

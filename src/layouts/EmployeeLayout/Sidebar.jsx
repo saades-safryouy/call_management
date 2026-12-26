@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { PhoneCall, LogOut, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { LogOut, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import BrandLogo from '../../components/brand/BrandLogo';
 import useAuth from '../../hooks/useAuth';
 
 /**
@@ -18,28 +19,16 @@ const Sidebar = ({ nav, collapsed, onToggleCollapse, mobileOpen, onCloseMobile }
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white shadow-sm transition-all duration-300 lg:static lg:z-auto lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-zinc-800 shadow-xl transition-all duration-300 lg:static lg:z-auto lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         } ${collapsed ? 'lg:w-20' : 'lg:w-64'}`}
       >
         {/* Brand */}
-        <div className="flex h-16 items-center justify-between border-b border-gray-100 px-4">
-          <div className="flex items-center gap-2 overflow-hidden">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary">
-              <PhoneCall className="h-5 w-5 text-white" />
-            </div>
-            {!collapsed && (
-              <div className="leading-tight">
-                <p className="text-sm font-extrabold text-gray-900">Attijariwafa</p>
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">
-                  Call Management
-                </p>
-              </div>
-            )}
-          </div>
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+          <BrandLogo dark compact={collapsed} subtitle="Call Management" />
           <button
             onClick={onCloseMobile}
-            className="rounded-md p-1 text-gray-400 hover:bg-gray-100 lg:hidden"
+            className="rounded-md p-1 text-zinc-400 hover:bg-white/10 lg:hidden"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -57,8 +46,8 @@ const Sidebar = ({ nav, collapsed, onToggleCollapse, mobileOpen, onCloseMobile }
               className={({ isActive }) =>
                 `group flex items-center rounded-lg px-3 py-2.5 transition-all ${
                   isActive
-                    ? 'bg-primary-50 text-primary shadow-sm'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-primary'
+                    ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                    : 'text-zinc-400 hover:bg-white/5 hover:text-white'
                 }`
               }
             >
@@ -69,21 +58,21 @@ const Sidebar = ({ nav, collapsed, onToggleCollapse, mobileOpen, onCloseMobile }
         </nav>
 
         {/* User + logout */}
-        <div className="mt-auto border-t border-gray-100 bg-gray-50/50 p-3">
+        <div className="mt-auto border-t border-white/10 bg-zinc-900/40 p-3">
           {!collapsed && (
             <div className="mb-3 flex items-center gap-3 px-1">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
                 {initials}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-gray-900">{user?.name || user?.email}</p>
-                <p className="text-xs font-medium uppercase tracking-tight text-gray-500">{user?.role}</p>
+                <p className="truncate text-sm font-bold text-white">{user?.name || user?.email}</p>
+                <p className="text-xs font-medium uppercase tracking-tight text-zinc-500">{user?.role}</p>
               </div>
             </div>
           )}
           <button
             onClick={logout}
-            className="flex w-full items-center rounded-lg px-3 py-2 text-gray-600 transition-all hover:bg-primary hover:text-white"
+            className="flex w-full items-center rounded-lg px-3 py-2 text-zinc-400 transition-all hover:bg-white/10 hover:text-white"
             title="Sign out"
           >
             <LogOut className={`h-5 w-5 flex-shrink-0 ${collapsed ? 'mx-auto' : 'mr-3'}`} />

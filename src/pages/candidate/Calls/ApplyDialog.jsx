@@ -7,7 +7,7 @@ const ApplyDialog = ({ open, onClose, onApply, loading }) => {
     <Modal open={open} onClose={onClose} title="Apply for this position">
       <div className="space-y-6">
         <div className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-orange-600">
             <Send size={16} />
           </div>
           <p className="text-sm text-gray-600">

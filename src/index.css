@@ -1,27 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 /*
- * Attijariwafa Bank brand theme.
- * Primary red: #E30613 (exposed as the `primary` color scale).
+ * Attijariwafa Bank brand theme (white / grey / orange).
+ * Primary orange: #F26522 (exposed as the `primary` color scale).
  * Usage: bg-primary, text-primary, bg-primary-600, ring-primary, etc.
  */
 @theme {
-  --color-primary-50: #fef2f3;
-  --color-primary-100: #fde4e5;
-  --color-primary-200: #fbccd0;
-  --color-primary-300: #f79aa1;
-  --color-primary-400: #f15d67;
-  --color-primary-500: #e30613;
-  --color-primary-600: #c40511;
-  --color-primary-700: #a2040e;
-  --color-primary-800: #82040c;
-  --color-primary-900: #6b0710;
-  --color-primary: #e30613;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary-50: #fff4ed;
+  --color-primary-100: #ffe6d5;
+  --color-primary-200: #feccaa;
+  --color-primary-300: #fda674;
+  --color-primary-400: #fb7c3c;
+  --color-primary-500: #f26522;
+  --color-primary-600: #e04e0e;
+  --color-primary-700: #ba3a0c;
+  --color-primary-800: #943012;
+  --color-primary-900: #772a12;
+  --color-primary: #f26522;
 }
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+    @apply bg-zinc-100 text-zinc-900 font-sans antialiased;
   }
 }
 
@@ -61,3 +63,9 @@
 ::-webkit-scrollbar-thumb {
   @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
 }
+
+/* Professional polish: soft cards, orange focus, smooth page entry */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+main, .page-enter { animation: fadeUp .35s ease both; }
+::selection { background: #ffe6d5; }
+input:focus, select:focus, textarea:focus { outline: none; }

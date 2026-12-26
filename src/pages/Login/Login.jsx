@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { PhoneCall, Lock, User as UserIcon, AlertCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 import { getRoleHomePath } from '../../utils/constants';
+import AuthShell from '../../components/brand/AuthShell';
+
+const inputCls = "block w-full rounded-xl border border-zinc-300 bg-white py-3 pl-11 pr-11 text-sm text-zinc-900 placeholder-zinc-400 transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15";
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const { login, error, isLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -22,111 +26,47 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8 rounded-xl border border-gray-100 bg-white p-8 shadow-lg">
-        <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
-            <PhoneCall className="h-8 w-8 text-red-600" />
+    <AuthShell title="Welcome back" subtitle="Sign in to the Attijariwafa Bank Call Management platform.">
+      <form className="space-y-5" onSubmit={handleSubmit}>
+        {error && (
+          <div className="flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-700">
+            <AlertCircle className="h-5 w-5 flex-shrink-0" /><span>{error}</span>
           </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Attijariwafa Bank</h2>
-          <p className="mt-2 text-sm font-semibold uppercase tracking-widest text-gray-600">
-            Call Management System
-          </p>
+        )}
+        <div>
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-zinc-700">Email</label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
+            <input id="email" type="email" required autoComplete="email" value={email}
+              onChange={(e) => setEmail(e.target.value)} className={inputCls}
+              placeholder="votre.nom@attijariwafa.com" />
+          </div>
         </div>
-
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          {error && (
-            <div className="flex items-center space-x-2 rounded-lg bg-red-50 p-4 text-sm text-red-700">
-              <AlertCircle className="h-5 w-5" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div className="space-y-4 rounded-md">
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                Email / Username
-              </label>
-              <div className="relative mt-1">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <UserIcon className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  id="email"
-                  name="email"
-                  type="text"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-gray-900 placeholder-gray-400 transition-all focus:border-red-600 focus:outline-none focus:ring-red-600 sm:text-sm"
-                  placeholder="votre.nom@attijariwafa.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                Password
-              </label>
-              <div className="relative mt-1">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <Lock className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-4 text-gray-900 placeholder-gray-400 transition-all focus:border-red-600 focus:outline-none focus:ring-red-600 sm:text-sm"
-                  placeholder="••••••••"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <input
-                id="remember-me"
-                name="remember-me"
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-600"
-              />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
-                Remember me
-              </label>
-            </div>
-
-            <Link to="/forgot-password" className="text-sm font-medium text-red-600 hover:text-red-500">
-              Forgot your password?
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="group relative flex w-full justify-center rounded-lg bg-red-600 px-4 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 active:scale-[0.98] disabled:opacity-50"
-            >
-              {isLoading ? (
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              ) : (
-                'Sign in'
-              )}
+        <div>
+          <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-zinc-700">Password</label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
+            <input id="password" type={showPw ? 'text' : 'password'} required autoComplete="current-password"
+              value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls}
+              placeholder="••••••••" />
+            <button type="button" onClick={() => setShowPw((s) => !s)} aria-label="Toggle password visibility"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:text-zinc-600">
+              {showPw ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
             </button>
-
-            <Link
-              to="/register"
-              className="block text-center text-sm font-medium text-gray-600 hover:text-red-600"
-            >
-              Don't have an account? <span className="font-semibold text-red-600">Create one</span>
-            </Link>
           </div>
-        </form>
-      </div>
-    </div>
+        </div>
+        <button type="submit" disabled={isLoading}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-orange-600 active:scale-[0.99] disabled:opacity-50">
+          {isLoading
+            ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+            : <>Sign in <ArrowRight className="h-4 w-4" /></>}
+        </button>
+        <p className="text-center text-sm text-zinc-500">
+          Candidate without an account?{' '}
+          <Link to="/register" className="font-bold text-orange-600 hover:text-orange-500">Create one</Link>
+        </p>
+      </form>
+    </AuthShell>
   );
 };
 

@@ -13,7 +13,7 @@ const formatDate = (date) => (date ? new Date(date).toLocaleDateString('en-GB') 
 
 const STATUS_STYLES = {
   OPEN: 'bg-green-100 text-green-700',
-  CLOSED: 'bg-red-100 text-red-700',
+  CLOSED: 'bg-zinc-200 text-zinc-700',
   DRAFT: 'bg-amber-100 text-amber-700',
 };
 
@@ -153,7 +153,7 @@ const CallDetails = () => {
             </div>
 
             {error && (
-              <div className="mt-4 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-sm text-red-600">
+              <div className="mt-4 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-sm text-red-700">
                 {error}
               </div>
             )}

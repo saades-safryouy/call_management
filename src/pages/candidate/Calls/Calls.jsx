@@ -32,7 +32,7 @@ const ClosingBadge = ({ date }) => {
 
   if (days <= 3) {
     return (
-      <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600">
+      <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-orange-600">
         {days <= 0 ? 'Closing today' : `${days}d left`}
       </span>
     );

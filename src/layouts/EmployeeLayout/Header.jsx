@@ -16,7 +16,7 @@ const Header = ({ onOpenMobile }) => {
   const toggle = (name) => setMenu((m) => (m === name ? null : name));
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-zinc-200 bg-white/90 backdrop-blur px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <button
           onClick={onOpenMobile}
@@ -56,14 +56,14 @@ const Header = ({ onOpenMobile }) => {
             onClick={() => toggle('profile')}
             className="flex items-center gap-2 rounded-lg p-1 transition-all hover:bg-gray-50"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-500 text-sm font-bold text-white">
               {initials}
             </div>
             <div className="hidden flex-col text-left sm:flex">
               <span className="text-sm font-bold leading-none text-gray-900">
                 {user?.name || user?.email}
               </span>
-              <span className="mt-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+              <span className="mt-1 text-[10px] font-bold uppercase tracking-wider text-orange-600">
                 {user?.role}
               </span>
             </div>

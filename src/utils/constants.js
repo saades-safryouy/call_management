@@ -1,15 +1,15 @@
 /**
  * Application Constants
  * Brand color inspired by Attijariwafa Bank corporate identity.
- * Primary brand red: #E30613
+ * Primary brand orange: #F26522
  */
 
 export const COLORS = {
-  // Primary - Attijariwafa Bank red (#E30613)
-  primary: '#E30613',
-  primaryHover: '#C40511',
-  primaryLight: '#FDE4E5',
-  primaryDark: '#A2040E',
+  // Primary - Attijariwafa Bank orange (#F26522)
+  primary: '#F26522',
+  primaryHover: '#E04E0E',
+  primaryLight: '#FFE6D5',
+  primaryDark: '#BA3A0C',
 
   // Secondary - Gray
   secondary: '#4B5563',

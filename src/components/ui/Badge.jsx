@@ -2,7 +2,7 @@ import React from 'react';
 
 const COLORS = {
   gray: 'bg-gray-100 text-gray-800',
-  red: 'bg-red-100 text-primary',
+  red: 'bg-orange-100 text-primary',
   green: 'bg-green-100 text-green-800',
   blue: 'bg-blue-100 text-blue-800',
   amber: 'bg-amber-100 text-amber-800',
