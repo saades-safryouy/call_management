@@ -9,8 +9,8 @@ const AuthShell = ({ title, subtitle, children }) => (
     <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-zinc-800 p-10 lg:flex">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl" />
-      <div className="relative inline-flex self-start rounded-2xl bg-white px-5 py-4 shadow-xl">
-        <img src="/attijariwafa-logo.svg" alt="Attijariwafa Bank" className="h-24 w-auto" />
+      <div className="relative self-start">
+        <img src="/attijariwafa-logo-white.svg" alt="Attijariwafa Bank" className="h-28 w-auto" />
       </div>
       <div className="relative space-y-6">
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white">
