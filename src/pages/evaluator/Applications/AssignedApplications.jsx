@@ -3,7 +3,7 @@ import { Box, Card, CardContent, CircularProgress, Typography } from '@mui/mater
 import applicationService from '../../../services/applicationService';
 import AssignedApplicationsTable from './AssignedApplicationsTable';
 import ApplicationDetailsDialog from './ApplicationDetailsDialog';
-import EvaluationFormDialog from '../evaluations/EvaluationFormDialog';
+import EvaluationFormDialog from '../Evaluations/EvaluationFormDialog';
 import { COLORS } from '../../../utils/constants';
 import { useAuth } from '../../../context/AuthContext';
 

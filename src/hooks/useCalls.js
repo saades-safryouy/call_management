@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import callService from '../../../../services/callService';
+import callService from '../services/callService';
 
 export default function useCalls() {
   const [calls, setCalls] = useState([]);
