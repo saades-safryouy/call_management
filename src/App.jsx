@@ -43,7 +43,7 @@ import ApplicationDetails from './pages/candidate/ApplicationDetails/Application
 
 
 // Role pages
-import ProfilePage from './pages/Profile/ProfilePage';
+import ProfilePage from './pages/profile/ProfilePage';
 import Users from './pages/admin/Users/Users';
 import ManagerDashboard from './pages/manager/Dashboard';
 import EvaluatorDashboard from './pages/evaluator/Dashboard';
